@@ -521,7 +521,7 @@ jobs:
     - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
     - name: Install other dependencies
       run: ci/install-dependencies.sh
-    - run: make sparse
+    - run: make -j$(nproc) sparse
   documentation:
     name: documentation
     needs: ci-config
